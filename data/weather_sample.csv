@@ -1,0 +1,13 @@
+date,city,state,temperature,humidity,pressure,wind_speed
+2024-01-01,New York,NY,32.5,65,1015,5.2
+2024-01-01,Los Angeles,CA,68.0,55,1012,3.1
+2024-01-01,Chicago,IL,28.3,70,1018,6.5
+2024-01-02,New York,NY,30.2,68,1017,4.8
+2024-01-02,Los Angeles,CA,70.1,52,1011,2.9
+2024-01-02,Chicago,IL,26.7,72,1020,7.2
+2024-01-03,New York,NY,31.0,66,1016,5.0
+2024-01-03,Los Angeles,CA,69.5,54,1013,3.3
+2024-01-03,Chicago,IL,27.5,71,1019,6.0
+2024-01-04,New York,NY,29.8,69,1018,5.5
+2024-01-04,Los Angeles,CA,71.2,50,1010,2.8
+2024-01-04,Chicago,IL,25.9,73,1021,7.5

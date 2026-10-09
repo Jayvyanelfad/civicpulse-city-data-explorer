@@ -1,0 +1,13 @@
+date,city,state,mode,volume,unit
+2024-01-01,New York,NY,subway,1250000,riders
+2024-01-01,Los Angeles,CA,bus,450000,riders
+2024-01-01,Chicago,IL,subway,800000,riders
+2024-01-02,New York,NY,subway,1180000,riders
+2024-01-02,Los Angeles,CA,bus,420000,riders
+2024-01-02,Chicago,IL,subway,750000,riders
+2024-01-03,New York,NY,subway,1220000,riders
+2024-01-03,Los Angeles,CA,bus,440000,riders
+2024-01-03,Chicago,IL,subway,780000,riders
+2024-01-04,New York,NY,subway,1100000,riders
+2024-01-04,Los Angeles,CA,bus,400000,riders
+2024-01-04,Chicago,IL,subway,700000,riders
