@@ -1,61 +1,65 @@
-# CivicPulse: City Data Explorer
+# CivicPulse — City Data Intelligence Explorer
 
-An interactive dashboard for exploring public datasets on air quality, weather, and transport indicators.
+CivicPulse is an offline-first Streamlit dashboard for exploring city-level air-quality, weather, and transit indicators. It combines Pandas, DuckDB, Plotly, and Streamlit into a reproducible civic-data workflow.
 
-## Features
+> **Important:** The bundled datasets are synthetic demonstration data. They are clearly labelled in the interface and exports, and must not be presented as official observations or used for civic, health, or operational decisions.
 
-- Configurable data ingestion pipeline for public datasets/APIs
-- Interactive trend charts, geographic comparisons, and date filters
-- Data quality panel showing validation results
-- CSV download and reproducible analysis outputs
-- Docker support for easy deployment
-- Automated tests for data ingestion and transformations
+## What it delivers
 
-## Getting Started
+- Responsive dashboard with city and date filters.
+- Historical air-quality, weather, and ridership charts.
+- DuckDB-powered side-by-side city summaries.
+- Geographic comparisons using city centroids (not sensor locations).
+- Data-quality indicators for missing values and duplicates.
+- Filtered CSV and Markdown analysis-report exports.
+- Offline demo mode with no API key or network dependency.
+- Reusable CSV/JSON ingestion, schema validation, normalization, provenance, and duplicate handling.
+- Credential-based connectors for EPA AQS and NOAA CDO, with mocked offline tests.
 
-### Prerequisites
+## Quick start
 
-- Python 3.8+
-- Docker (optional)
+```bash
+git clone https://github.com/Jayvyanelfad/civicpulse-city-data-explorer.git
+cd civicpulse-city-data-explorer
+python -m venv .venv
+.venv\\Scripts\\activate  # Windows PowerShell
+pip install -r requirements.txt
+python -m streamlit run src/app.py
+```
 
-### Installation
+Open `http://localhost:8501`. The dashboard starts in offline synthetic-demo mode.
 
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/yourusername/civicpulse-city-data-explorer.git
-   cd civicpulse-city-data-explorer
-   ```
+## Quality checks
 
-2. Install dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
+```bash
+python -m pytest tests/ -v
+ruff check src tests
+```
 
-3. Run the Streamlit app:
-   ```bash
-   streamlit run src/app.py
-   ```
+## Docker
 
-### Sample Data
+```bash
+docker compose up --build
+```
 
-The repository includes sample datasets in the `data/` directory to allow the application to run without external API credentials.
+The application is available at `http://localhost:8501`; the image includes a Streamlit health check.
 
-## Data Sources
+## Live public-data connectors
 
-- Air Quality: [EPA Air Quality System (AQS)](https://www.epa.gov/aqs) (sample data included)
-- Weather: [NOAA Climate Data Online](https://www.ncei.noaa.gov/cdo-web/) (sample data included)
-- Transport: [USDOT Bureau of Transportation Statistics](https://www.bts.gov/) (sample data included)
+Copy `.env.example` to `.env` and supply only the credentials you need:
 
-See [DATA_SOURCES.md](DATA_SOURCES.md) for detailed information about data sources, licensing, and attribution requirements.
+- `EPA_AQS_EMAIL` and `EPA_AQS_KEY` for [EPA AQS](https://aqs.epa.gov/aqsweb/documents/data_api.html).
+- `NOAA_CDO_TOKEN` for [NOAA Climate Data Online](https://www.ncei.noaa.gov/cdo-web/webservices/v2).
 
-## Licensing
+The connectors include timeout/error handling, response validation, provenance metadata, and mocked tests. The interactive dashboard intentionally remains offline-demo-first until a source-specific location and time query is configured; it will never silently blend live and synthetic data.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+## Data model and limitations
 
-## Contributing
+The synthetic demo includes daily observations for Chicago, Los Angeles, and New York. Definitions and attribution are in [DATA_SOURCES.md](DATA_SOURCES.md); design decisions are in [ARCHITECTURE.md](ARCHITECTURE.md). City map markers represent general centroids only. CivicPulse reports descriptive summaries; it does not make causal claims about pollution, weather, transportation, or health.
 
-Please read [CONTRIBUTING.md](CONTRIBUTING.md) for details on our code of conduct and the process for submitting pull requests.
+## Project operations
 
-## Contact
-
-For questions or feedback, please open an issue on GitHub.
+- CI runs pytest and Ruff on pushes and pull requests.
+- `DEVELOPMENT_STATUS.md` documents delivery state and verification.
+- `ROADMAP.md` records completed milestones and next work.
+- The project is MIT licensed; synthetic sample data is CC0 as described in `DATA_SOURCES.md`.
